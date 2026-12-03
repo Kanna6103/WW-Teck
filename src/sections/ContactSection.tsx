@@ -39,8 +39,8 @@ export default function ContactSection() {
     <section id="contact" className="py-24 bg-transparent relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
-          <h3 className="text-base sm:text-[40px] font-quaranta font-bold text-[#90FF00]">
+        <div className="text-center max-w-2xl mx-auto mb-12 space-y-5 sm:space-y-3">
+          <h3 className="text-3xl sm:text-[44px] font-quaranta font-bold text-[#90FF00]">
             Contact Us
           </h3>
 
@@ -79,7 +79,7 @@ export default function ContactSection() {
 
                 <div className="space-y-4 pt-2">
                   <a
-                    href="mailto:hello@ww-teck.com"
+                    href="mailto:w.w.teckofficial@gmail.com"
                     className="flex items-center gap-3.5 text-sm text-zinc-800 dark:text-zinc-200 hover:text-[#90FF00] transition-colors"
                   >
                     <div className="w-9 h-9 rounded-xl bg-[#90FF00]/15 flex items-center justify-center text-[#90FF00] shrink-0">
@@ -89,7 +89,7 @@ export default function ContactSection() {
                       <span className="text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400 block">
                         Email
                       </span>
-                      <span className="font-bold tracking-[1px]">hello@ww-teck.com</span>
+                      <span className="font-bold tracking-[1px]">w.w.teckofficial@gmail.com</span>
                     </div>
                   </a>
 

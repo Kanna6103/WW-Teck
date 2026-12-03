@@ -163,18 +163,21 @@ export default function Portfolio() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 gap-6">
-          <div className="space-y-3">
-            <h3 className="text-base sm:text-[40px] font-quaranta font-bold text-[#90FF00]">
+          <div className="space-y-5 sm:space-y-3">
+            <h3 className="text-3xl sm:text-[44px] font-quaranta font-bold text-[#90FF00]">
               Our Works
             </h3>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-[1px] leading-[1.1]">
-              Crafted Across 
-              <span className="text-[#90FF00]"> Web &amp; Android</span>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-[1px] leading-[1.15]">
+              Ideas We&apos;ve Brought
+              <span className="text-[#90FF00]"> to Life</span>
             </h2>
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-2xl tracking-[1px] mx-auto leading-relaxed">
+              Explore our projects and discover how we combine thoughtful design, modern technology, and practical functionality to create digital experiences.
+            </p>
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white/80 dark:bg-[#060805]/90 backdrop-blur-md p-1.5 rounded-2xl sm:rounded-full border border-zinc-200 dark:border-white/10 shadow-sm shrink-0 w-fit">
+          <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-1.5 bg-white/80 dark:bg-[#060805]/90 backdrop-blur-md p-1.5 rounded-2xl sm:rounded-full border border-zinc-200 dark:border-white/10 shadow-sm shrink-0 w-full max-w-sm sm:max-w-none sm:w-fit">
             {categories.map((cat) => {
               const isActive = activeFilter === cat;
               return (
@@ -182,7 +185,7 @@ export default function Portfolio() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-mono font-bold whitespace-nowrap text-center transition-all cursor-pointer ${
                     isActive
                       ? 'bg-[#90FF00] text-black theme-glow-sm'
                       : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5'
@@ -196,7 +199,7 @@ export default function Portfolio() {
         </div>
 
         {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-7">
           {filteredProjects.map((project, index) => (
             <div
               key={project.id}
@@ -210,10 +213,10 @@ export default function Portfolio() {
                   setSelectedProject(project);
                 }
               }}
-              className="group relative bg-white dark:bg-[#060805] rounded-[32px] p-6 sm:p-7 border border-zinc-200 dark:border-white/10 hover:border-[#90FF00] shadow-xl dark:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 theme-glow-hover flex flex-col justify-between cursor-pointer overflow-hidden text-left"
+              className="group relative bg-white dark:bg-[#060805] rounded-2xl sm:rounded-[32px] p-3.5 sm:p-7 border border-zinc-200 dark:border-white/10 hover:border-[#90FF00] shadow-xl dark:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 theme-glow-hover flex flex-col justify-between cursor-pointer overflow-hidden text-left"
             >
               {/* Mouse-Tracking Spotlight Glow */}
-              <div className="absolute inset-0 rounded-[32px] overflow-hidden pointer-events-none">
+              <div className="absolute inset-0 rounded-2xl sm:rounded-[32px] overflow-hidden pointer-events-none">
                 <div
                   className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
@@ -222,77 +225,77 @@ export default function Portfolio() {
                 />
               </div>
 
-              <div className="relative z-10 space-y-5">
+              <div className="relative z-10 space-y-3 sm:space-y-5">
                 {/* Top Meta Row: Index + Category + Action Circle */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10">
-                    {getCategoryIcon(project.category)}
-                    <span className="text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200">
+                <div className="flex items-center justify-between gap-1.5 sm:gap-3">
+                  <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 min-w-0">
+                    <span className="shrink-0">{getCategoryIcon(project.category)}</span>
+                    <span className="text-[9px] sm:text-[11px] font-mono font-semibold text-zinc-800 dark:text-zinc-200 truncate">
                       {project.category}
                     </span>
                   </div>
 
-                  <span className="w-10 h-10 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 group-hover:bg-[#90FF00] group-hover:border-[#90FF00] flex items-center justify-center transition-all duration-300 shrink-0">
-                    <ArrowUpRight className="w-4 h-4 text-zinc-700 dark:text-zinc-300 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 group-hover:bg-[#90FF00] group-hover:border-[#90FF00] flex items-center justify-center transition-all duration-300 shrink-0">
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-700 dark:text-zinc-300 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
                 </div>
 
                 {/* Minimal Device / UI Preview Frame */}
                 <div
-                  className={`relative h-36 rounded-2xl bg-gradient-to-br ${project.accent} bg-zinc-100 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-white/10 p-4 flex flex-col justify-between overflow-hidden`}
+                  className={`relative h-24 sm:h-36 rounded-xl sm:rounded-2xl bg-gradient-to-br ${project.accent} bg-zinc-100 dark:bg-zinc-950/90 border border-zinc-200/80 dark:border-white/10 p-2.5 sm:p-4 flex flex-col justify-between overflow-hidden`}
                 >
                   {/* Top Window / Device Chrome */}
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-1">
                     {project.category === 'Android Applications' ? (
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-4 h-1 rounded-full bg-zinc-400/50 dark:bg-white/20" />
+                      <div className="flex items-center gap-1 sm:gap-1.5">
+                        <span className="w-3 sm:w-4 h-1 rounded-full bg-zinc-400/50 dark:bg-white/20" />
                         <span className="w-1.5 h-1.5 rounded-full bg-[#4d9900] dark:bg-[#90FF00]" />
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-zinc-400/60 dark:bg-white/20" />
-                        <span className="w-2 h-2 rounded-full bg-zinc-400/60 dark:bg-white/20" />
-                        <span className="w-2 h-2 rounded-full bg-[#4d9900] dark:bg-[#90FF00]" />
+                      <div className="flex items-center gap-1 sm:gap-1.5">
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-zinc-400/60 dark:bg-white/20" />
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-zinc-400/60 dark:bg-white/20" />
+                        <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#4d9900] dark:bg-[#90FF00]" />
                       </div>
                     )}
-                    <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#90FF00] text-black">
+                    <span className="text-[8px] sm:text-[10px] font-mono font-bold px-1.5 sm:px-2.5 py-0.5 rounded-full bg-[#90FF00] text-black whitespace-nowrap">
                       {project.speed}
                     </span>
                   </div>
 
                   {/* Key Outcome Highlight */}
-                  <div className="flex items-end justify-between gap-2">
-                    <div>
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  <div className="flex items-end justify-between gap-1 sm:gap-2">
+                    <div className="min-w-0">
+                      <div className="text-[8px] sm:text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                         Impact
                       </div>
-                      <div className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-[#90FF00] font-mono leading-tight">
+                      <div className="text-xs sm:text-2xl font-extrabold text-zinc-900 dark:text-[#90FF00] font-mono leading-tight truncate">
                         {project.metric}
                       </div>
                     </div>
-                    <span className="text-3xl font-quaranta font-bold text-zinc-300 dark:text-white/10 select-none">
+                    <span className="text-lg sm:text-3xl font-quaranta font-bold text-zinc-300 dark:text-white/10 select-none shrink-0">
                       0{index + 1}
                     </span>
                   </div>
                 </div>
 
                 {/* Title & Description */}
-                <div className="space-y-2">
-                  <h3 className="text-xl font-extrabold tracking-[1px] text-zinc-900 dark:text-white group-hover:text-[#4d9900] dark:group-hover:text-[#90FF00] transition-colors">
+                <div className="space-y-1 sm:space-y-2">
+                  <h3 className="text-sm sm:text-xl font-extrabold tracking-[0.5px] sm:tracking-[1px] text-zinc-900 dark:text-white group-hover:text-[#4d9900] dark:group-hover:text-[#90FF00] transition-colors line-clamp-2">
                     {project.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-zinc-600 tracking-[1px] dark:text-zinc-400 leading-relaxed line-clamp-3">
+                  <p className="text-[11px] sm:text-sm text-zinc-600 tracking-[0.3px] sm:tracking-[1px] dark:text-zinc-400 leading-relaxed line-clamp-2 sm:line-clamp-3">
                     {project.description}
                   </p>
                 </div>
               </div>
 
               {/* Bottom Tech Stack Row */}
-              <div className="relative z-10 pt-5 mt-5 border-t border-zinc-200/80 dark:border-white/10 flex flex-wrap gap-1.5">
+              <div className="relative z-10 hidden sm:flex pt-5 mt-5 border-t border-zinc-200/80 dark:border-white/10 flex-wrap gap-1.5">
                 {project.tech.map((t, idx) => (
                   <span
                     key={idx}
-                    className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300"
+                    className="text-[9px] sm:text-[10px] font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-300"
                   >
                     {t}
                   </span>

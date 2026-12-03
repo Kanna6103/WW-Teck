@@ -18,22 +18,30 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* LEFT COLUMN: Content, Sub-Heading, Headline & CTA */}
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
             
             {/* Sub-Heading Label */}
-            <h3 className="text-base sm:text-[40px] font-quaranta font-bold text-[#90FF00] flex items-center gap-2">
+            <h3 className="text-3xl sm:text-[44px] font-quaranta font-bold text-[#90FF00] flex items-center justify-center lg:justify-start gap-2">
               <span>About Us</span>
             </h3>
 
             {/* Main Section Headline */}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-[1px] leading-[1.1]">
-              Leading Design Market
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-[1px] leading-[1.15]">
+             Technology Meets <span className='text-[#90FF00]'>Creativity</span>
             </h2>
 
-            {/* Detailed Body Paragraph */}
-            <p className="text-zinc-300 text-base sm:text-lg tracking-[1.5px] leading-relaxed">
-              There are many variations of web solutions available, but the majority fail to deliver sub-second speed or modern conversion design. We engineer high-performance Next.js web applications, bespoke digital experiences, and scalable web architectures that set ambitious brands apart.
-            </p>
+            {/* Detailed Body Paragraphs */}
+            <div className="space-y-4 text-zinc-600 dark:text-zinc-300 text-base sm:text-lg tracking-[1px] leading-relaxed">
+              <p>
+                W.W TECK is a digital development company focused on creating modern, reliable, and user-friendly digital solutions.
+              </p>
+              <p>
+                We work with businesses, startups, and individuals to transform their ideas into functional digital products. From building a professional online presence to developing customized software, we focus on delivering solutions that meet real-world needs.
+              </p>
+              <p>
+                Our approach combines creativity, technology, and attention to detail to create digital experiences that make a difference.
+              </p>
+            </div>
           </div>
 
           {/* RIGHT COLUMN: Full-Card Magic Bento Stat Cards */}
@@ -55,18 +63,18 @@ export default function About() {
               </div>
 
               {/* Full Card Inner Content */}
-              <div className="relative z-10 p-7 sm:p-8 space-y-8">
+              <div className="relative z-10 p-7 sm:p-8 space-y-8 text-center sm:text-left">
                 {/* Category Icon & Label */}
-                <div className="flex items-center gap-2.5">
-                  <span className="text-base font-extrabold text-white tracking-wide">Higher ROI</span>
+                <div className="flex items-center justify-center sm:justify-start gap-2.5">
+                  <span className="text-base font-extrabold text-white tracking-[1px]">Higher ROI</span>
                 </div>
 
                 {/* Big Metric Number & Description */}
                 <div className="space-y-2">
-                  <div className="text-5xl sm:text-6xl font-extrabold text-white tracking-tight font-sans">
+                  <div className="text-5xl sm:text-6xl font-extrabold text-white tracking-[1px] font-sans">
                     76%
                   </div>
-                  <p className="text-xs sm:text-sm text-zinc-400 font-medium">
+                  <p className="text-xs sm:text-sm text-zinc-400 tracking-[1px] font-medium">
                     Trimmed ad spend via segmentation
                   </p>
                 </div>
@@ -92,8 +100,8 @@ export default function About() {
                 </div>
 
                 {/* Full Card Inner Content */}
-                <div className="relative z-10 p-6 sm:p-7 space-y-8">
-                  <div className="flex items-center gap-2.5">
+                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center sm:text-left">
+                  <div className="flex items-center justify-center sm:justify-start gap-2.5">
                     <span className="text-sm font-extrabold text-white tracking-wide">Faster Conversions</span>
                   </div>
 
@@ -124,8 +132,8 @@ export default function About() {
                 </div>
 
                 {/* Full Card Inner Content */}
-                <div className="relative z-10 p-6 sm:p-7 space-y-8">
-                  <div className="flex items-center gap-2.5">
+                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center sm:text-left">
+                  <div className="flex items-center justify-center sm:justify-start gap-2.5">
                     <span className="text-sm font-extrabold text-white tracking-wide">Better Efficiency</span>
                   </div>
 

@@ -13,9 +13,9 @@ export default function Footer() {
   return (
     <footer className="bg-white/80 dark:bg-black/80 backdrop-blur-lg border-t border-zinc-200 dark:border-white/10 pt-14 pb-10 relative overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-10 pb-10 border-b border-zinc-200 dark:border-white/10">
+        <div className="flex flex-col md:flex-row items-center text-center md:items-start md:text-left justify-between gap-10 pb-10 border-b border-zinc-200 dark:border-white/10">
           {/* Left: Logo, Company Name & Short Description */}
-          <div className="space-y-4 max-w-md">
+          <div className="space-y-4 max-w-md mx-auto md:mx-0">
             <a href="#home" className="inline-flex items-center gap-3 group">
               <Image
                 src="/WW-logo-tran.png"
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           {/* Right: Contact Details & Social Links */}
-          <div className="flex flex-col sm:flex-row gap-8 sm:gap-12">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 sm:gap-12">
             {/* Contact Details */}
             <div className="space-y-3">
               <h4 className="text-xs font-mono font-bold text-[#90FF00] uppercase tracking-wider">
@@ -50,13 +50,13 @@ export default function Footer() {
               </h4>
               <div className="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                 <a
-                  href="mailto:hello@ww-teck.com"
-                  className="flex items-center gap-2.5 text-zinc-800 dark:text-zinc-200 hover:text-[#90FF00] transition-colors font-medium"
+                  href="mailto:w.w.teckofficial@gmail.com"
+                  className="flex items-center justify-center sm:justify-start gap-2.5 text-zinc-800 dark:text-zinc-200 hover:text-[#90FF00] transition-colors font-medium"
                 >
                   <Mail className="w-4 h-4 text-[#90FF00] shrink-0" />
-                  <span>hello@ww-teck.com</span>
+                  <span>w.w.teckofficial@gmail.com</span>
                 </a>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5">
                   <Clock className="w-4 h-4 text-[#90FF00] shrink-0" />
                   <span>Mon – Sat · Under 2h Reply</span>
                 </div>
@@ -68,7 +68,7 @@ export default function Footer() {
               <h4 className="text-xs font-mono font-bold text-[#90FF00] uppercase tracking-wider">
                 Socials
               </h4>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-center sm:justify-start gap-2.5">
                 <a
                   href="https://instagram.com/wwteck"
                   target="_blank"
@@ -97,7 +97,7 @@ export default function Footer() {
                   <FaGithub className="w-4 h-4" />
                 </a>
                 <a
-                  href="mailto:hello@ww-teck.com"
+                  href="mailto:w.w.teckofficial@gmail.com"
                   aria-label="Email"
                   className="w-9 h-9 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 flex items-center justify-center text-zinc-700 dark:text-zinc-300 hover:text-[#90FF00] hover:border-[#90FF00] transition-all"
                 >

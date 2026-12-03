@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import Hero from '@/sections/Hero';
 import About from '@/sections/About';
 import Services from '@/sections/Services';
+import WhyChooseUs from '@/sections/WhyChooseUs';
 import Portfolio from '@/sections/Portfolio';
 import Testimonials from '@/sections/Testimonials';
 import ContactSection from '@/sections/ContactSection';
@@ -26,6 +27,7 @@ export default function Home() {
           <Portfolio />
           <About />
           <Services />
+          <WhyChooseUs />
           <Testimonials />
           <ContactSection />
           <Footer />

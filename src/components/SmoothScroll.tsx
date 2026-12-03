@@ -13,16 +13,28 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 2,
+      anchors: true,
     });
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    const handleScrollLock = (e: Event) => {
+      const locked = (e as CustomEvent<boolean>).detail;
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
 
-    requestAnimationFrame(raf);
+    window.addEventListener('scroll-lock', handleScrollLock);
+
+    let rafId = requestAnimationFrame(function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    });
 
     return () => {
+      window.removeEventListener('scroll-lock', handleScrollLock);
+      cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);

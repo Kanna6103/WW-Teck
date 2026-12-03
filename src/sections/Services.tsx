@@ -14,42 +14,63 @@ export default function Services() {
 
   const services = [
     {
-      id: 'websites',
+      id: 'website-development',
       number: '01',
-      title: 'Websites',
+      title: 'Website',
       description:
-        'Sub-second loading marketing websites, corporate platforms, and landing pages built with HTML, CSS, JavaScript, HTML5, Tailwind CSS, Next.js and React.js.',
+        'Your website is often the first impression of your business. We create modern, responsive, and professional websites that represent your brand and connect you with your audience.',
       deliverables: [
-        'Sub-0.5s Page Load Performance',
-        'Conversion-Driven UI/UX Design',
-        'Automated SEO & Social Meta Tags',
-        'Headless CMS Content Integration',
+        'Business & Corporate Websites',
+        'Portfolio & Personal Websites',
+        'Landing Pages',
+        'E-commerce Websites',
+        'Responsive Website Design',
+        'Website Maintenance & Updates',
       ],
     },
     {
-      id: 'web-applications',
+      id: 'web-application-development',
       number: '02',
-      title: 'Web Applications',
+      title: 'Web Application',
       description:
-        'Enterprise-grade web apps, SaaS portals, custom dashboards, and e-commerce platforms engineered for extreme scalability.',
+        'We develop interactive and scalable web applications that help businesses manage operations, improve productivity, and deliver better digital experiences.',
       deliverables: [
-        'Full-Stack Architecture & APIs',
-        'Real-Time Data & Analytics Dashboards',
-        'Secure Authentication & Payment Gateways',
-        '99.99% Cloud Edge Uptime & Reliability',
+        'Custom Web Applications',
+        'Admin Dashboards & Management Systems',
+        'Business Management Applications',
+        'Booking & Reservation Systems',
+        'E-commerce Platforms',
+        'API Integration',
       ],
     },
     {
-      id: 'mobile-applications',
+      id: 'android-application-development',
       number: '03',
-      title: 'Mobile Applications',
+      title: 'Android Application',
       description:
-        'High-performance mobile applications engineered for iOS and Android with smooth 60fps animations and offline capability.',
+        'Take your business mobile with Android applications designed for usability, performance, and functionality.',
       deliverables: [
-        'Native 60fps Performance & UI',
-        'App Store & Google Play Deployment',
-        'Offline Caching & Push Notifications',
-        'Seamless Device Hardware Integration',
+        'Custom Android Applications',
+        'Business & Service Applications',
+        'Booking Applications',
+        'User & Admin Management Systems',
+        'API & Database Integration',
+        'App Maintenance & Enhancements',
+      ],
+    },
+    {
+      id: 'custom-software-development',
+      number: '04',
+      title: 'Custom Software',
+      description:
+        'Every business has unique requirements. We develop customized software solutions that simplify workflows, automate tasks, and address specific business challenges.',
+      deliverables: [
+        'Business Management Software',
+        'Inventory & Billing Systems',
+        'Workflow Automation Solutions',
+        'Data Management Systems',
+        'Custom Administrative Tools',
+        'Software Integration & Maintenance',
       ],
     },
   ];
@@ -59,26 +80,29 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-          <h3 className="text-base sm:text-[40px] font-quaranta font-bold text-[#90FF00]">
+        <div className="text-center max-w-5xl mx-auto mb-12 sm:mb-16 space-y-5 sm:space-y-3">
+          <h3 className="text-3xl sm:text-[44px] font-quaranta font-bold text-[#90FF00]">
             Services
           </h3>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white tracking-[1px] leading-[1.1]">
-            Engineering Digital{' '}
-            <span className="text-[#90FF00]">Excellence</span>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-[1px] leading-[1.15] lg:whitespace-nowrap">
+            Digital Solutions for
+            <span className="text-[#90FF00]"> Every Ambition</span>
           </h2>
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto tracking-[1px] leading-relaxed">
+            We provide end-to-end digital development services designed to support your goals, simplify your processes, and strengthen your online presence.
+          </p>
         </div>
 
-        {/* 3 Core Services Single Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch pb-6">
+        {/* 4 Core Services Single Cards Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {services.map((service) => (
             <div
               key={service.id}
               onMouseMove={handleMouseMove}
-              className="group relative bg-white dark:bg-[#060805] p-5 sm:p-6 rounded-[26px] border border-zinc-200 dark:border-white/10 hover:border-[#90FF00] shadow-xl dark:shadow-2xl transition-all duration-500 overflow-hidden hover:-translate-y-1 theme-glow-hover flex flex-col justify-between"
+              className="group relative bg-white dark:bg-[#060805] p-5 rounded-[24px] border border-zinc-200 dark:border-white/10 hover:border-[#90FF00] shadow-xl dark:shadow-2xl transition-all duration-500 overflow-hidden hover:-translate-y-1 theme-glow-hover flex flex-col justify-between"
             >
               {/* Magic Bento Mouse-Tracking Spotlight Glow */}
-              <div className="absolute inset-0 rounded-[26px] overflow-hidden pointer-events-none">
+              <div className="absolute inset-0 rounded-[24px] overflow-hidden pointer-events-none">
                 <div
                   className="absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
@@ -89,26 +113,29 @@ export default function Services() {
 
               <div className="relative z-10 space-y-4 flex flex-col flex-grow">
                 {/* Top Header: Neon Circle Number & Title */}
-                <div className="flex items-center gap-3.5">
-                  <div className="w-11 h-11 rounded-full bg-[#90FF00] flex items-center justify-center shrink-0 theme-glow-md">
-                    <span className="text-lg font-extrabold text-black font-quaranta">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 aspect-square rounded-full bg-[#90FF00] flex items-center justify-center shrink-0 theme-glow-md">
+                    <span className="text-base font-extrabold text-black font-quaranta leading-none text-center tabular-nums -translate-y-[3px] sm:translate-y-0">
                       {service.number}
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white font-quaranta tracking-tight group-hover:text-[#4d9900] dark:group-hover:text-[#90FF00] transition-colors">
+                  <h3 className="text-lg xl:text-xl font-extrabold text-zinc-900 dark:text-white font-quaranta tracking-tight group-hover:text-[#4d9900] dark:group-hover:text-[#90FF00] transition-colors">
                     {service.title}
                   </h3>
                 </div>
 
                 {/* Description Paragraph */}
-                <p className="text-zinc-600 dark:text-zinc-300 text-xs sm:text-sm tracking-[1px] leading-relaxed font-medium">
+                <p className="text-zinc-600 dark:text-zinc-300 tracking-[0.5px] text-xs leading-relaxed font-medium">
                   {service.description}
                 </p>
 
                 {/* Deliverables List */}
                 <div className="pt-3 border-t border-zinc-200 dark:border-white/10 space-y-2 mt-auto">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block mb-1">
+                    What we offer:
+                  </span>
                   {service.deliverables.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-xs tracking-[1px] text-zinc-700 dark:text-zinc-200 font-medium">
+                    <div key={idx} className="flex items-center gap-2 text-xs text-zinc-700 tracking-[0.5px] dark:text-zinc-200 font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#4d9900] dark:text-[#90FF00] shrink-0 stroke-[2.5]" />
                       <span>{item}</span>
                     </div>
