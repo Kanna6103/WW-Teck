@@ -73,7 +73,7 @@
 /* PERFECT MATHEMATICAL 6-SIDED HONEYCOMB MESH */
 .bg-hexagon-grid {
   background-color: #000000;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='135' viewBox='0 0 90 135'%3E%3Cpath d='M45 0 L90 22.5 L90 67.5 L45 90 L0 67.5 L0 22.5 Z' fill='none' stroke='rgba(144, 255, 0, 0.15)' stroke-width='1.4'/%3E%3Cpath d='M0 67.5 L-45 90 L-45 135 L0 157.5 L45 135 L45 90' fill='none' stroke='rgba(144, 255, 0, 0.15)' stroke-width='1.4'/%3E%3Cpath d='M90 67.5 L135 90 L135 135 L90 157.5 L45 135' fill='none' stroke='rgba(144, 255, 0, 0.15)' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='135' viewBox='0 0 90 135'%3E%3Cpath d='M45 0 L90 22.5 L90 67.5 L45 90 L0 67.5 L0 22.5 Z' fill='none' stroke='rgba(144, 255, 0, 0.3)' stroke-width='1.4'/%3E%3Cpath d='M0 67.5 L-45 90 L-45 135 L0 157.5 L45 135 L45 90' fill='none' stroke='rgba(144, 255, 0, 0.15)' stroke-width='1.4'/%3E%3Cpath d='M90 67.5 L135 90 L135 135 L90 157.5 L45 135' fill='none' stroke='rgba(144, 255, 0, 0.15)' stroke-width='1.4'/%3E%3C/svg%3E");
   background-size: 90px 135px;
 }
 
@@ -245,6 +245,11 @@ html.light .bg-\[\#D0FF00\] {
 
 html.light .hover\:bg-\[\#D0FF00\]:hover {
   background-color: #1e3a8a;
+  color: #ffffff;
+}
+
+html.light .hover\:bg-black:hover {
+  background-color: #000000;
   color: #ffffff;
 }
 

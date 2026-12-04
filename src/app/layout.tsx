@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'WW-Teck | Elite Next.js & Tailwind CSS Web Development Agency',
+  title: 'WW-Teck',
   description:
     'WW-Teck is a premier website development studio. We build ultra-fast Next.js web applications, headless e-commerce platforms, and high-converting custom platforms with 99+ Lighthouse performance.',
   keywords: [
@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'WW-Teck Web Studio' }],
   icons: {
-    icon: '/WW-favicon.png',
-    shortcut: '/WW-favicon.png',
-    apple: '/WW-favicon.png',
+    icon: '/WW-favicon.webp',
+    shortcut: '/WW-favicon.webp',
+    apple: '/WW-favicon.webp',
   },
   openGraph: {
     title: 'WW-Teck | High-Performance Next.js Web Studio',

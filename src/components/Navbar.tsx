@@ -95,7 +95,7 @@ export default function Navbar() {
         <a href="#home" className="flex items-center shrink-0 group hover:opacity-90 transition-opacity">
           <div className="h-11 sm:h-16 w-auto relative flex items-center">
             <Image
-              src="/WW-logo-tran.png"
+              src="/WW-logo-tran.webp"
               alt="WW-Teck Logo"
               width={40}
               height={40}
@@ -103,7 +103,7 @@ export default function Navbar() {
               priority
             />
             <Image
-              src="/WW-logo-light.png"
+              src="/WW-logo-light.webp"
               alt="WW-Teck Logo"
               width={40}
               height={40}
@@ -121,10 +121,10 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm sm:text-[14px] tracking-[1px] duration-200 transition-all whitespace-nowrap ${
+                className={`text-sm sm:text-[14px] tracking-[1.5px] duration-200 transition-all whitespace-nowrap ${
                   isActive
                     ? 'text-[#000] bg-[#90FF00] font-bold rounded-full px-4 py-2'
-                    : 'text-zinc-300 hover:text-[#90FF00]'
+                    : 'text-zinc-300 font-bold hover:text-[#90FF00]'
                 }`}
               >
                 {link.name}
@@ -166,10 +166,10 @@ export default function Navbar() {
           </button>
 
           <a
-            href="https://instagram.com/wwteck"
+            href="https://www.instagram.com/_w.w_teck_?hvrq=bHByYno2NGxybm9k"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-[#90FF00] hover:bg-zinc-900 hover:text-white dark:hover:bg-white dark:hover:text-black text-black font-semibold text-xs sm:text-[16px] transition-all duration-300 shadow-md group"
+            className="hidden sm:inline-flex items-center justify-center tracking-[1px] gap-2.5 px-6 py-2.5 rounded-full bg-[#90FF00] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black text-black font-semibold text-xs sm:text-[16px] transition-all duration-300 shadow-md group"
           >
             <FaInstagram className="w-5 h-5 shrink-0" />
             <span>Follow Us</span>
@@ -246,11 +246,11 @@ export default function Navbar() {
 
           <div className="pt-3 border-t border-zinc-200 dark:border-white/10">
             <a
-              href="https://instagram.com/wwteck"
+              href="https://www.instagram.com/_w.w_teck_?hvrq=bHByYno2NGxybm9k"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-[#90FF00] text-black font-bold text-xs uppercase tracking-wider theme-glow-btn transition-all"
+              className="w-full inline-flex items-center tracking-[1px] justify-center gap-2 py-3 rounded-full bg-[#90FF00] text-black font-bold text-xs uppercase tracking-wider theme-glow-btn transition-all"
             >
               <FaInstagram className="w-4 h-4 shrink-0" />
               <span>Follow Us On Instagram</span>

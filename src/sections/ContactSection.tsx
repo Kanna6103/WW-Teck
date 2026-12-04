@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, Clock, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Mail, Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    mobile: '',
     service: 'Website',
     budget: '$3k – $6k',
     message: '',
@@ -14,9 +16,30 @@ export default function ContactSection() {
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [delivered, setDelivered] = useState(false);
+  const [actionLinks, setActionLinks] = useState<{
+    mailtoUrl: string;
+    whatsappUrl: string;
+  } | null>(null);
 
-  const services = ['Website', 'Web App', 'Android App'];
+  const services = ['Website', 'Web App', 'Android App', 'Softwares'];
   const budgets = ['< $3k', '$3k – $6k', '$6k – $12k', '$12k+'];
+
+  const buildWhatsappUrl = () => {
+    const text = [
+      'Hi WW-Teck! New project inquiry:',
+      formData.name ? `Name: ${formData.name}` : null,
+      formData.email ? `Email: ${formData.email}` : null,
+      formData.mobile ? `Mobile: ${formData.mobile}` : null,
+      `Service: ${formData.service}`,
+      formData.message ? `\nProject Details:\n${formData.message}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    return `https://wa.me/916382164382?text=${encodeURIComponent(text)}`;
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -26,13 +49,40 @@ export default function ContactSection() {
     e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        setError(data.error || 'Something went wrong. Please try again.');
+        setLoading(false);
+        return;
+      }
+
+      setDelivered(Boolean(data.delivered));
+      setActionLinks({
+        mailtoUrl: data.mailtoUrl,
+        whatsappUrl: data.whatsappUrl,
+      });
       setSubmitted(true);
-    }, 800);
+
+      if (!data.delivered && data.mailtoUrl) {
+        window.location.href = data.mailtoUrl;
+      }
+    } catch {
+      setError('Network error. Please try WhatsApp or email directly.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -45,7 +95,7 @@ export default function ContactSection() {
           </h3>
 
           <p className="text-zinc-600 dark:text-zinc-400 tracking-[1px] text-sm sm:text-base">
-            Share your idea below and receive a tailored roadmap &amp; fixed quote within 2 hours.
+            Share your idea below and receive a tailored roadmap &amp; fixed quote.
           </p>
         </div>
 
@@ -93,29 +143,20 @@ export default function ContactSection() {
                     </div>
                   </a>
 
-                  <div className="flex items-center gap-3.5 text-sm text-zinc-800 dark:text-zinc-200">
+                  <a
+                    href="tel:6382164382"
+                    className="flex items-center gap-3.5 text-sm text-zinc-800 dark:text-zinc-200 hover:text-[#90FF00] transition-colors"
+                  >
                     <div className="w-9 h-9 rounded-xl bg-[#90FF00]/15 flex items-center justify-center text-[#90FF00] shrink-0">
-                      <Clock className="w-4 h-4" />
+                      <Phone className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400 block">
-                        Response
+                        Phone
                       </span>
-                      <span className="font-bold tracking-[1px]">Under 2 Hours (Mon – Sat)</span>
+                      <span className="font-bold tracking-[1px]">+91 6382164382</span>
                     </div>
-                  </div>
-
-                  <div className="flex items-center gap-3.5 text-sm text-zinc-800 dark:text-zinc-200">
-                    <div className="w-9 h-9 rounded-xl bg-[#90FF00]/15 flex items-center justify-center text-[#90FF00] shrink-0">
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-mono uppercase text-zinc-500 dark:text-zinc-400 block">
-                        Protection
-                      </span>
-                      <span className="font-bold tracking-[1px]">NDA &amp; Full IP Ownership</span>
-                    </div>
-                  </div>
+                  </a>
                 </div>
               </div>
             </div>
@@ -128,24 +169,41 @@ export default function ContactSection() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="text-2xl font-extrabold text-zinc-900 dark:text-white">
-                      Message Sent!
+                    <h3 className="text-2xl font-bold tracking-[1px] text-zinc-900 dark:text-white">
+                      {delivered ? 'Message Sent !' : 'Ready to Send !'}
                     </h3>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-sm mx-auto">
-                      Thanks, {formData.name || 'there'}. Our lead engineer will review your brief and reply within 2 hours.
+                    <p className="text-sm tracking-[1px] text-zinc-600  dark:text-zinc-400 max-w-sm mx-auto">
+                      {delivered
+                        ? `Thanks, ${formData.name || 'there'}. Your inquiry has been emailed to our team and we will get back to you soon.`
+                        : `Thanks, ${formData.name || 'there'}. Your email draft is ready — or send your brief directly on WhatsApp.`}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono font-bold text-[#90FF00] hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                  >
-                    Send Another Message
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3">
+                    {actionLinks && (
+                      <>
+                        <a
+                          href={actionLinks.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#90FF00] text-black text-xs font-mono font-bold theme-glow-btn transition-all"
+                        >
+                          <FaWhatsapp className="w-4 h-4" />
+                          <span>Send via WhatsApp</span>
+                        </a>
+                      </>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="px-5 py-2.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/10 text-xs font-mono font-bold text-[#90FF00] hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    >
+                      New Message
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name & Email */}
+                  {/* Name, Email & Mobile */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="text-[11px] font-mono font-semibold text-zinc-500 dark:text-zinc-400 uppercase block mb-1.5">
@@ -173,6 +231,19 @@ export default function ContactSection() {
                         className="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-black/60 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-[#90FF00] focus:outline-none transition-colors"
                       />
                     </div>
+                    <div className="sm:col-span-2">
+                      <label className="text-[11px] font-mono font-semibold text-zinc-500 dark:text-zinc-400 uppercase block mb-1.5">
+                        Mobile Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="+91 98765 43210"
+                        value={formData.mobile}
+                        onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
+                        className="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-black/60 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:border-[#90FF00] focus:outline-none transition-colors"
+                      />
+                    </div>
                   </div>
 
                   {/* Service */}
@@ -180,7 +251,7 @@ export default function ContactSection() {
                     <label className="text-[11px] font-mono font-semibold text-zinc-500 dark:text-zinc-400 uppercase block mb-2">
                       Service Needed
                     </label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {services.map((item) => {
                         const isSelected = formData.service === item;
                         return (
@@ -215,21 +286,36 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  {/* Submit */}
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-3.5 rounded-full bg-[#90FF00] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D0FF00] theme-glow-btn transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                  >
-                    {loading ? (
-                      <span className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                    ) : (
-                      <>
-                        <span>Send Message</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
+                  {error && (
+                    <p className="text-xs font-mono text-red-500">{error}</p>
+                  )}
+
+                  {/* Submit & WhatsApp */}
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="flex-1 py-3.5 px-6 rounded-full bg-[#90FF00] text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#D0FF00] theme-glow-btn transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                    >
+                      {loading ? (
+                        <span className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <>
+                          <span>Send Email</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                    <a
+                      href={buildWhatsappUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-3.5 px-6 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-white/15 hover:border-[#90FF00] text-zinc-900 dark:text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                    >
+                      <FaWhatsapp className="w-4 h-4 text-[#90FF00]" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </form>
               )}
             </div>

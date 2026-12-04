@@ -63,19 +63,20 @@ export default function About() {
               </div>
 
               {/* Full Card Inner Content */}
-              <div className="relative z-10 p-7 sm:p-8 space-y-8 text-center sm:text-left">
+              <div className="relative z-10 p-7 sm:p-8 space-y-8 text-center">
                 {/* Category Icon & Label */}
-                <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                  <span className="text-base font-extrabold text-white tracking-[1px]">Higher ROI</span>
+                <div className="flex items-center justify-center gap-2.5">
+                  <span className="text-base font-extrabold text-white tracking-[1px]">Projects Delivered</span>
                 </div>
 
                 {/* Big Metric Number & Description */}
                 <div className="space-y-2">
-                  <div className="text-5xl sm:text-6xl font-extrabold text-white tracking-[1px] font-sans">
-                    76%
+                  <div className="flex items-center justify-center gap-1 text-5xl sm:text-6xl font-extrabold text-white tracking-[1px] font-sans leading-none">
+                    <span>5</span>
+                    <span className="text-[#90FF00] text-[44px] sm:text-[50px] leading-none">+</span>
                   </div>
                   <p className="text-xs sm:text-sm text-zinc-400 tracking-[1px] font-medium">
-                    Trimmed ad spend via segmentation
+                    Websites, web apps &amp; Android apps shipped
                   </p>
                 </div>
               </div>
@@ -100,17 +101,18 @@ export default function About() {
                 </div>
 
                 {/* Full Card Inner Content */}
-                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center sm:text-left">
-                  <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                    <span className="text-sm font-extrabold text-white tracking-wide">Faster Conversions</span>
+                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center">
+                  <div className="flex items-center justify-center gap-2.5">
+                    <span className="text-sm font-extrabold text-white tracking-[1px]">Faster Completion</span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
-                      91%
+                    <div className="flex items-center justify-center gap-1 text-4xl sm:text-5xl font-extrabold text-white tracking-[1px] font-sans leading-none">
+                      <span>2 </span>
+                      <span className="text-[#90FF00] text-[30px] leading-none"> x</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-zinc-400 font-medium">
-                      Removed redundant tools
+                    <p className="text-xs sm:text-sm tracking-[1px] text-zinc-400 font-medium">
+                      Rapid sprint-based delivery
                     </p>
                   </div>
                 </div>
@@ -132,17 +134,18 @@ export default function About() {
                 </div>
 
                 {/* Full Card Inner Content */}
-                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center sm:text-left">
-                  <div className="flex items-center justify-center sm:justify-start gap-2.5">
-                    <span className="text-sm font-extrabold text-white tracking-wide">Better Efficiency</span>
+                <div className="relative z-10 p-6 sm:p-7 space-y-8 text-center">
+                  <div className="flex items-center justify-center gap-2.5">
+                    <span className="text-sm font-extrabold text-white tracking-[1px]">Client Ratings</span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
-                      69%
+                    <div className="flex items-center justify-center gap-1 text-4xl sm:text-5xl font-extrabold text-white tracking-[1px] font-sans leading-none">
+                      <span>4.9</span>
+                      <span className="text-[#90FF00] text-[30px] leading-none">★</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-zinc-400 font-medium">
-                      Optimized bidding costs
+                    <p className="text-xs sm:text-sm tracking-[1px] text-zinc-400 font-medium">
+                      Consistent client satisfaction
                     </p>
                   </div>
                 </div>
